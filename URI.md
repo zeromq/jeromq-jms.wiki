@@ -1,3 +1,5 @@
+# Indroduction
+
 JMS queue definition is specified through a URI
 
 ```
@@ -8,6 +10,8 @@ In earlier release the socket attributes were limited to address, binding, and s
 
 In this release this has been extended to All Zero MQ attributes on the Socket interface. In the process the “gateway” prefix has been replaced with “socket”, although gateway attributes will still work
 
+# Extending & re-use
+
 With such complex URI these days it would be wise to used queue name unique to incoming and outgoing.
 
 ```
@@ -15,8 +19,9 @@ jms://queue:incoming_rates?socket.addr=localhost:9756&socket.bound=false&…etc�
 jms://queue:outgoing_rates?socket.addr=localhost:9756&socket.bound=true&…etc…
 ```
 
- 
 
+ 
+# Socket Initialisation
 
 
 addr;
