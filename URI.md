@@ -19,10 +19,16 @@ jms://queue:incoming_rates?socket.addr=localhost:9756&socket.bound=false&…etc�
 jms://queue:outgoing_rates?socket.addr=localhost:9756&socket.bound=true&…etc…
 ```
 
+To reduce boiler plating, it is possible to inheritance attributes of other queue through the "extends" attribute which takes 1 or more URI names. The depth of inheritances is not limited, and duplicates are overridden by the first rule (i.e. the child has presidencies to the parents, and the first parent over any others).
 
- 
+```
+jms://queue:incoming_base?socket.bound=false&…etc…
+jms://queue:incoming_rates?extends=incoming_base&socket.addr=localhost:9756
+```
+
 # Socket Initialisation
 
+As discussed in the intro every ZMQ attribute can be set through the URI, along with some others. All "socket" prefixed attribute are used to initialise the ZMqSocketContext class instance which is applied to all sockets used within the gateway (the exception being any proxy sockets within the gateway).
 
 addr;
 type;
