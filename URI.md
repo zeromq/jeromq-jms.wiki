@@ -32,10 +32,10 @@ As discussed in the intro every ZMQ attribute can be set through the URI, along 
 
 Option Name | Default Value | Description
 --- | --- | ---
-socket.type | | The type of ZERO MQ socket. The default value will depend on the JMS destination type, and whether it will be used for a producer or a consumer, i.e topics will be ROUTER or DEALER, and queues are PUB or SUB ZeroMQ socket types
-socket.bind | | The ZeroMQ bind or connection specification.
-socket.addr | | A “semi-colon” separated list of  One or more ZeroMQ addresses, i.e.
-socket.bindRetryWaitTime | | retry binding of socket on failure. This is for Failover functionality.
+socket.type | fireAndForget | The type of ZERO MQ socket. The default value will depend on the JMS destination type, and whether it will be used for a producer or a consumer, i.e topics will be ROUTER or DEALER, and queues are PUB or SUB ZeroMQ socket types
+socket.bind | false | The ZeroMQ bind or connection specification.
+socket.addr | MANDATORY | A “semi-colon” separated list of  One or more ZeroMQ addresses, i.e.
+socket.bindRetryWaitTime | 0 | Retry binding of socket on failure. This is for Failover functionality.
 socket.recieveMsgFlag ||
 socket.ioThreads | 1 | Zmq Context thread count setting. ZMQ default is suggest as 1
 socket.proxyAddr | | see ZeroMQ documentation of Socket attributes.
