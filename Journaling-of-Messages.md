@@ -32,7 +32,7 @@ The URI parameters to alter its behaviours are as follows
  
 Attribute | Default Value | Description
 --- | --- | ---
-Journal.type | | File based journal store
+Journal.type | file | File based journal store
 journal.location | java.io.tmp | locaiton of the file store
 journal.sweepPeriod | 3000 |
 journal.republishAfter | 3000 |
