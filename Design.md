@@ -13,7 +13,7 @@ The URI always start with “jms” then “queue or topic” to determine the t
 
 Option Name | Default Value | Description
 --- | --- | ---
-gateway | FireAndForget |  
+gateway | FireAndForget | the style of message, i.e. FireAndForget, PAR, etc...
 gateway.type | | The type of ZERO MQ socket. The default value will depend on the JMS destination type, and whether it will be used for a producer or a consumer, i.e topics will be ROUTER or DEALER, and queues are PUB or SUB ZeroMQ socket types
 gateway.bind | | The ZeroMQ bind or connection specification.
 gateway.addr | | A “semi-colon” separated list of  One or more ZeroMQ addresses, i.e.
