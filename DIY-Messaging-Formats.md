@@ -4,7 +4,7 @@ As discussed before, it is possible and probably that you will want dictate the 
 
 No, to limit JeroMQ to these formats, I have added Unit Test examples that perform JMS and ProtoBuf style event handlers. They up in Test because these 2 message formats will not be an industry standard, so pointless in the main jar.
 
-# ProtoBuf Example (see org.zeromq.jms.protobuf)
+# ProtoBuf Example (org.zeromq.jms.protobuf)
 
 A Google Protobuf has been provide as a test. IT is not part of the core to limit the dependencies on the actual jar.
 
@@ -13,6 +13,6 @@ A Google Protobuf has been provide as a test. IT is not part of the core to limi
 
 The example “protobuf” is a very generic message (much like STOMP) to demonstrate  functionality (require heart beats, and ACK/NACK, etc…), so simpler message can be used for down for fire and forget.
 
-# JSON Example (see org.zeromq.jms.json)
+# JSON Example (org.zeromq.jms.json)
  
 In this test example a "jackson" is used to serialise a POJO. 
