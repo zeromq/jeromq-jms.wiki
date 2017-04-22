@@ -30,14 +30,10 @@ There, assumption have been made about recovery;
 The URI parameters to alter its behaviours are as follows
 
  
-
-Journal.type                       file
-
-journal.location                java.io.tmp
-
-journal.sweepPeriod     3000
-
-journal.republishAfter   3000
-
-journal.archieveAfter    30000
-
+Attribute | Default Value | Description
+--- | --- | ---
+Journal.type | | File based journal store
+journal.location | java.io.tmp | locaiton of the file store
+journal.sweepPeriod | 3000 |
+journal.republishAfter | 3000 |
+journal.archieveAfter | 30000 |
