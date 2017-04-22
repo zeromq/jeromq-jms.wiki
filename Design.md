@@ -14,9 +14,9 @@ The URI always start with “jms” then “queue or topic” to determine the t
 Option Name | Default Value | Description
 --- | --- | ---
 gateway | FireAndForget | the style of message, i.e. FireAndForget, PAR, etc...
-gateway.type | | The type of ZERO MQ socket. The default value will depend on the JMS destination type, and whether it will be used for a producer or a consumer, i.e topics will be ROUTER or DEALER, and queues are PUB or SUB ZeroMQ socket types
-gateway.bind | | The ZeroMQ bind or connection specification.
-gateway.addr | | A “semi-colon” separated list of  One or more ZeroMQ addresses, i.e.
+socket.type | | The type of ZERO MQ socket. The default value will depend on the JMS destination type, and whether it will be used for a producer or a consumer, i.e topics will be ROUTER or DEALER, and queues are PUB or SUB ZeroMQ socket types
+socket.bind | | The ZeroMQ bind or connection specification.
+socket.addr | | A “semi-colon” separated list of  One or more ZeroMQ addresses, i.e.
 redelivery.retry | 3 | Number of reties on delivery failure before assigning the message to Dead Letter functionality.
 
 Using a URI seemed a novel idea at the time, and makes TOMCAT context configuration allot easier. A JMS connection has a collection of URIs which is used by the Gateway Factory to construct Gateways for JMS queues and topics. The Factory takes a URI and constructs the Gateway based on properties of the URI and “default” values. The factory uses the UriParameter annotation on the classes and methods to initialize a gateway. This also allows for the extension of the library with user specific classes (i.e. protocols, and message adaptors etc…). When no URI annotations can be found for a parameter on the URI then an attempt is made against  “getters” and “class” names.
