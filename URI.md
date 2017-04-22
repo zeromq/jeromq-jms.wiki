@@ -30,47 +30,43 @@ jms://queue:incoming_rates?extends=incoming_base&socket.addr=localhost:9756
 
 As discussed in the intro every ZMQ attribute can be set through the URI, along with some others. All "socket" prefixed attribute are used to initialise the ZMqSocketContext class instance which is applied to all sockets used within the gateway (the exception being any proxy sockets within the gateway).
 
-addr;
-type;
-bind;
-bindRetryWaitTime;
-recieveMsgFlag;
-ioThreads = 1;  // ZMQ default is suggest as 1
+Option Name | Default Value | Description
+--- | --- | ---
+socket.type | | The type of ZERO MQ socket. The default value will depend on the JMS destination type, and whether it will be used for a producer or a consumer, i.e topics will be ROUTER or DEALER, and queues are PUB or SUB ZeroMQ socket types
+socket.bind | | The ZeroMQ bind or connection specification.
+socket.addr | | A “semi-colon” separated list of  One or more ZeroMQ addresses, i.e.
 
-proxyAddr;
-proxyType;
-proxyOutType;
+socket.bindRetryWaitTime | | retry binding of socket on failure. This is for Failover functionality.
+socket.recieveMsgFlag ||
+socket.ioThreads | 1 | Zmq Context thread count setting. ZMQ default is suggest as 1
 
-linger;
-reconnectIVL;
-backlog;
-reconnectIVLMax;
-maxMsgSize;
-sndHWM;
-rcvHWM;
-affinity;
-
-identity;
-
-rate;
-recoveryInterval;
-
-reqCorrelate;
-reqRelaxed;
-
-multicastHops;
-receiveTimeOut;
-sendTimeOut;
-
-tcpKeepAlive;
-tcpKeepAliveCount;
-tcpKeepAliveInterval;
-tcpKeepAliveIdle;
-
-sendBufferSize;
-receiveBufferSize;
-routerMandatory;
-xpubVerbose;
-ipv4Only;
-delayAttachOnConnect;
+socket.proxyAddr | | see ZeroMQ documentation of Socket attributes.
+socket.proxyType | | see ZeroMQ documentation of Socket attributes.
+socket.proxyOutType | | see ZeroMQ documentation of Socket attributes.
+socket.linger | | see ZeroMQ documentation of Socket attributes.
+socket.reconnectIVL | | see ZeroMQ documentation of Socket attributes.
+socket.backlog | | see ZeroMQ documentation of Socket attributes.
+reconnectIVLMax | | see ZeroMQ documentation of Socket attributes.
+maxMsgSize | | see ZeroMQ documentation of Socket attributes.
+socket.sndHWM | | see ZeroMQ documentation of Socket attributes.
+socket.rcvHWM | | see ZeroMQ documentation of Socket attributes.
+socket.affinity | | see ZeroMQ documentation of Socket attributes.
+socket.identity | | see ZeroMQ documentation of Socket attributes.
+socket.rate | | see ZeroMQ documentation of Socket attributes.
+socket.recoveryInterval | | see ZeroMQ documentation of Socket attributes.
+socket.reqCorrelate | | see ZeroMQ documentation of Socket attributes.
+socket.reqRelaxed | | see ZeroMQ documentation of Socket attributes.
+socket.multicastHops | | see ZeroMQ documentation of Socket attributes.
+socket.receiveTimeOut | | see ZeroMQ documentation of Socket attributes.
+socket.sendTimeOut | | see ZeroMQ documentation of Socket attributes.
+socket.tcpKeepAlive | | see ZeroMQ documentation of Socket attributes.
+socket.tcpKeepAliveCount | | see ZeroMQ documentation of Socket attributes.
+socket.tcpKeepAliveInterval | | see ZeroMQ documentation of Socket attributes.
+socket.tcpKeepAliveIdle | | see ZeroMQ documentation of Socket attributes.
+socket.sendBufferSize | | see ZeroMQ documentation of Socket attributes.
+socket.receiveBufferSize | | see ZeroMQ documentation of Socket attributes.
+socket.routerMandatory | | see ZeroMQ documentation of Socket attributes.
+socket.xpubVerbose | | see ZeroMQ documentation of Socket attributes.
+socket.ipv4Only | | see ZeroMQ documentation of Socket attributes.
+socket.delayAttachOnConnect | | see ZeroMQ documentation of Socket attributes.
 
