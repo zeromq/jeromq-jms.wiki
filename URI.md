@@ -73,6 +73,12 @@ socket.delayAttachOnConnect | | see ZeroMQ documentation of Socket attributes.
 
 Here are examples from the ZMQ Guide (http://zguide.zeromq.org/php:chapter2)
 
+## Figure 12 - Small-Scale Pub-Sub Network
+
+```
+jms:topic:topic_1?socket.addr=tcp://*:9711&event=stomp
+```
+
 ## Figure 14 - Extended Pub-Sub
 
 ```
@@ -81,4 +87,9 @@ jms:topic:subscribe1?proxy.proxyAddr=tcp://*:9737&proxy.proxyType=XSUB&proxy.pro
 jms:topic:subscribe2?proxy.proxyAddr=tcp://*:9737&proxy.proxyType=XSUB&proxy.proxyOutType=XPUB&socket.addr=tcp://*:9738&socket.bind=false&filter=propertyTag&filter.subTags=EMEA&event=stomp
 ```
 
+## Figure 16 - Extended Request-Reply
 
+``` 
+jms:queue:sender?socket.addr=tcp://*:9728&event=stomp
+jms:queue:receiver?proxy.proxyAddr=tcp://*:9728&socket.addr=tcp://*:9729&socket.bind=false&event=stomp
+```
