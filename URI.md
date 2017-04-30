@@ -38,7 +38,7 @@ socket.addr | MANDATORY | A “semi-colon” separated list of  One or more Zero
 socket.bindRetryWaitTime | 3000 | Retry binding of socket on failure. This is for Failover functionality.
 socket.recieveMsgFlag ||
 socket.ioThreads | 1 | Zmq Context thread count setting. ZMQ default is suggest as 1
-proxy.proxyAddr | | see ZeroMQ documentation of Socket attributes.
+proxy.proxyAddr | | The address of socket for the front-end of the Proxy. No address means not proxy. See ZeroMQ documentation of ZMQ Proxy functionality. The socket address for the back-end of the proxy is taken from the "socket.addr". 
 proxy.proxyType | | see ZeroMQ documentation of Socket attributes.
 proxy.proxyOutType | | see ZeroMQ documentation of Socket attributes.
 proxy.proxyRetryWaitTime | 10000 | Retry binding of "proxy"sockets on failure. This is for Failover functionality. A valule less than 0 (i.e. -1) implies no retry.
