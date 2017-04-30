@@ -10,7 +10,7 @@ In earlier release the socket attributes were limited to address, binding, and s
 
 In this release this has been extended to All Zero MQ attributes on the Socket interface. In the process the “gateway” prefix has been replaced with “socket”, although gateway attributes will still work
 
-# Extending & re-use
+# Extending & Re-use
 
 With such complex URI these days it would be wise to used queue name unique to incoming and outgoing.
 
@@ -38,14 +38,15 @@ socket.addr | MANDATORY | A “semi-colon” separated list of  One or more Zero
 socket.bindRetryWaitTime | 0 | Retry binding of socket on failure. This is for Failover functionality.
 socket.recieveMsgFlag ||
 socket.ioThreads | 1 | Zmq Context thread count setting. ZMQ default is suggest as 1
-socket.proxyAddr | | see ZeroMQ documentation of Socket attributes.
-socket.proxyType | | see ZeroMQ documentation of Socket attributes.
-socket.proxyOutType | | see ZeroMQ documentation of Socket attributes.
+proxy.proxyAddr | | see ZeroMQ documentation of Socket attributes.
+proxy.proxyType | | see ZeroMQ documentation of Socket attributes.
+proxy.proxyOutType | | see ZeroMQ documentation of Socket attributes.
+proxy.proxyRetryWaitTime | 10000 | Retry binding of "proxy"sockets on failure. This is for Failover functionality. A valule less than 0 (i.e. -1) implies no retry.
 socket.linger | | see ZeroMQ documentation of Socket attributes.
 socket.reconnectIVL | | see ZeroMQ documentation of Socket attributes.
 socket.backlog | | see ZeroMQ documentation of Socket attributes.
-reconnectIVLMax | | see ZeroMQ documentation of Socket attributes.
-maxMsgSize | | see ZeroMQ documentation of Socket attributes.
+socket.reconnectIVLMax | | see ZeroMQ documentation of Socket attributes.
+socket.maxMsgSize | | see ZeroMQ documentation of Socket attributes.
 socket.sndHWM | | see ZeroMQ documentation of Socket attributes.
 socket.rcvHWM | | see ZeroMQ documentation of Socket attributes.
 socket.affinity | | see ZeroMQ documentation of Socket attributes.
