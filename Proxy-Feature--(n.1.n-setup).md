@@ -10,6 +10,14 @@ To get redundancy for failover, the “proxy” will bind the port, with multi b
 
 In summary the gateway now checks for “proxy”  and insert a ZMQ proxy in front of its sockets.
 
+Thus functionality works for queues and topics
+
+```
+jms:topic:publish?socket.addr=tcp://*:9737&socket.bind=false
+jms:topic:subscribe?proxy.proxyAddr=tcp://*:9737&proxy.proxyType=XSUB&proxy.proxyOutType=XPUB&socket.addr=tcp://*:9738&socket.bind=false
+```
+
+
  
 
  
