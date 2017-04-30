@@ -69,3 +69,16 @@ socket.xpubVerbose | | see ZeroMQ documentation of Socket attributes.
 socket.ipv4Only | | see ZeroMQ documentation of Socket attributes.
 socket.delayAttachOnConnect | | see ZeroMQ documentation of Socket attributes.
 
+# Examples 
+
+Here are examples from the ZMQ Guide (http://zguide.zeromq.org/php:chapter2)
+
+## Figure 14 - Extended Pub-Sub
+
+```
+jms:topic:publish?socket.addr=tcp://*:9737&socket.bind=false&filter=propertyTag&filter.pubPropertyName=Region&event=stomp
+jms:topic:subscribe1?proxy.proxyAddr=tcp://*:9737&proxy.proxyType=XSUB&proxy.proxyOutType=XPUB&socket.addr=tcp://*:9738&socket.bind=false&filter=propertyTag&filter.subTags=NASA,APAC&event=stomp
+jms:topic:subscribe2?proxy.proxyAddr=tcp://*:9737&proxy.proxyType=XSUB&proxy.proxyOutType=XPUB&socket.addr=tcp://*:9738&socket.bind=false&filter=propertyTag&filter.subTags=EMEA&event=stomp
+```
+
+
