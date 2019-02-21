@@ -1,4 +1,4 @@
-Welcome to the JeroMQ-JMS which is simply a wrapper around ZERO MQ to enable JEE applications to use the ZMQ protocol. The 220KB jar appart from ZEROMQ has ZERO other dependencies. This version uses the 0.4.0 ZMQ since I developed the wrapper using JERO, but it should also work with JNI instances. 
+Welcome to the JeroMQ-JMS which is simply a wrapper around ZERO MQ to enable JEE applications to use the ZMQ protocol. The 220KB jar appart from ZEROMQ has ZERO other dependencies. This version uses the 0.4.3 ZMQ since I developed the wrapper using JERO, but it should also work with JNI instances. 
 
 Core to the wrapper is the Gateway classes that act a publisher or subscriber within JMS to/from ZMQ. A gateway contains the protocol for the interaction with the external communicating instances. It also contains 1 or more Sockets, to enable failure, and parallel through put. In summary each socket session get there own thread to handle the interaction between the actual ZMQ socket instance and the 2 transfer queues (incoming, outgoing). These transfer queues provide the gateway between ZMQ threads and external threads.
 
