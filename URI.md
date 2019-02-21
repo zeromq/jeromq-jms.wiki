@@ -8,7 +8,7 @@ jms:queue:queue_out?gateway=par&socket.type=DEALER&socket.bind=true&socket.addr=
 
 In earlier release the socket attributes were limited to address, binding, and socket type through the "gateway" prefix. This prefix has now been replaced with prefix "socket" and extended to include ALL ZMQ propeties associated with socket. The "gateway" attribute is still used to define the protocol around the socket (i.e. par).
 
-In this release this has been extended to All Zero MQ attributes on the Socket interface. In the process the “gateway” prefix has been replaced with “socket”, although gateway attributes will still work
+In this release this has been extended to All Zero MQ attributes on the Socket interface. In the process the “gateway” prefix has been replaced with “socket”. As of version 3.0.1 the "gateway" attributes will no-longer work and you will be required to rename the attribute to "socket".
 
 # Extending & Re-use
 
@@ -37,7 +37,8 @@ socket.bind | false | The ZeroMQ bind or connection specification.
 socket.addr | MANDATORY | A “semi-colon” separated list of  One or more ZeroMQ addresses, i.e.
 socket.bindRetryWaitTime | 3000 | Retry binding of socket on failure. This is for Failover functionality.
 socket.recieveMsgFlag ||
-socket.ioThreads | 1 | Zmq Context thread count setting. ZMQ default is suggest as 1
+context.name | socket.addr | Zmq Context name within the pool of contexts. You can make the name unique to each socket (as was the case in the past), grouped, or singular (to be reused across all sockets on the same VM). This was introduced for 'inproc' sockect address which need to use the same ZMQ context instance
+context.ioThreads | 1 | Zmq Context thread count setting. ZMQ default is suggest as 1
 proxy.proxyAddr | | The address of socket for the front-end of the Proxy. No address means not proxy. See ZeroMQ documentation of ZMQ Proxy functionality. The socket address for the back-end of the proxy is taken from the "socket.addr". 
 proxy.proxyType | | see ZeroMQ documentation of Socket attributes.
 proxy.proxyOutType | | see ZeroMQ documentation of Socket attributes.
